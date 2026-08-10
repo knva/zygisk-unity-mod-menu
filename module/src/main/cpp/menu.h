@@ -192,22 +192,22 @@ void DrawMenu()
                 case PLAYER:
 
                     //NP
-                    ImGui::Checkbox("NPMax", &writedata.isNP);
+                    ImGui::Checkbox("NPMax", &writedata.maxNp);
 
                     //CD
-                    ImGui::Checkbox("CD", &writedata.isCD);
+                    ImGui::Checkbox("CD", &writedata.noSkillCooldown);
 
                     //Kill
-                    ImGui::Checkbox("Kill", &writedata.kill);
+                    ImGui::Checkbox("Kill", &writedata.instantKill);
 
 
                     //HP
-                    ImGui::Checkbox("HP", &writedata.isHp);
-                    if(writedata.isHp)
+                    ImGui::Checkbox("HP", &writedata.hpMultiplierEnabled);
+                    if(writedata.hpMultiplierEnabled)
                     {
                         ImGui::BeginChild(2, ImVec2(0, 80), 1);
                         ImGui::Text("HP Multiplier");
-                        ImGui::SliderInt("## HP Multiplier", &writedata.Hp, 1, 100);
+                        ImGui::SliderInt("## HP Multiplier", &writedata.hpMultiplier, 1, 100);
                         ImGui::EndChild();
                     }
 
