@@ -37,6 +37,7 @@ jobs:
       - name: Build release module
         run: |
           printf 'sdk.dir=%s\n' "$ANDROID_SDK_ROOT" > local.properties
+          rm -rf module/.cxx
           chmod +x gradlew
           ./gradlew zipRelease --no-daemon --stacktrace
 
@@ -46,4 +47,3 @@ jobs:
           name: magisk-module
           path: out/*-release.zip
           if-no-files-found: error
-
