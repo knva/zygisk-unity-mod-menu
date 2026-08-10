@@ -14,6 +14,30 @@
 通过读写"/data/data/" + std::string(GamePackageName) + "/files/sharedata.bin"，实现菜单的数据传递
 
 
+# 本地调试环境
+
+本项目的 Debug 构建使用 JDK 17、Android SDK Platform 32、NDK 25.2.9519653 和 CMake 3.22.1，与 GitHub Actions 保持一致。Windows 环境需要先安装 Android Studio 或 Android SDK Command-line Tools，并确保 `java` 可执行文件在 PATH 中。
+
+首次配置并构建 Debug 模块：
+
+```powershell
+.\scripts\build-debug.ps1
+```
+
+如果 SDK 不在默认目录，可以显式指定：
+
+```powershell
+.\scripts\build-debug.ps1 -AndroidSdkRoot 'C:\Android\Sdk'
+```
+
+如果 JDK 17 不在 PATH 中，可以指定 Android Studio 自带或独立安装的 JDK 17：
+
+```powershell
+.\scripts\build-debug.ps1 -JavaHome 'C:\Program Files\Android\Android Studio\jbr'
+```
+
+脚本会安装所需 SDK 组件、生成本机专用的 `local.properties`，然后执行 `zipDebug`。输出文件位于 `out\*-debug.zip`。需要清理 Gradle 和 native 缓存时使用 `-Clean`；已有 SDK 组件且不需要重复初始化时使用 `-SkipSetup`。
+
 # 如何使用
 该项目的案例是FGO
 

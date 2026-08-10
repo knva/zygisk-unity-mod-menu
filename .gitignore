@@ -1,0 +1,10 @@
+# Android and Gradle machine-local state
+/.gradle/
+/build/
+/out/
+/local.properties
+
+# Android native build state
+**/.cxx/
+**/.externalNativeBuild/
+**/build/
